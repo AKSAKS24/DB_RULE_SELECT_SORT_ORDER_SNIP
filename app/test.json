@@ -1,0 +1,10 @@
+{
+    "pgm_name": "ZTEST_RULE_ORDERBY_SORT_COMBINED",
+    "inc_name": "ZTEST_RULE_ORDERBY_SORT_COMB_INC",
+    "type": "PROG",
+    "name": "MAIN_BLOCK",
+    "class_implementation": "",
+    "start_line": 5,
+    "end_line": 200,
+    "code": "DATA lt_mara TYPE TABLE OF mara.\nDATA lt_mara2 TYPE TABLE OF mara.\nDATA lt_mara3 TYPE TABLE OF mara.\nDATA lt_fae TYPE TABLE OF mara.\nDATA lt_fae2 TYPE TABLE OF mara.\nDATA lt_sel TYPE TABLE OF mara.\nDATA lt_sel2 TYPE TABLE OF mara.\nSELECT * FROM mara INTO TABLE lt_mara.\nSELECT matnr werks FROM mara INTO TABLE lt_mara2.\nSELECT matnr werks FROM mara INTO TABLE lt_mara3 ORDER BY matnr werks.\nSELECT matnr werks FROM mara INTO TABLE lt_fae FOR ALL ENTRIES IN lt_sel WHERE mara~matnr = lt_sel-matnr.\nSELECT matnr werks FROM mara INTO TABLE lt_fae2 FOR ALL ENTRIES IN lt_sel2 WHERE mara~matnr = lt_sel2-matnr.\nSORT lt_fae2 BY matnr werks.\n"
+}
